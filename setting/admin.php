@@ -14,17 +14,22 @@ if(!isset($_SESSION['objLogin'])){
 	$hval = 0;
 	
 	if(isset($_POST['txtAdminName'])){
-		if($_POST['hdnSpid'] == '0'){		
-			$sql="INSERT INTO `tbl_add_admin`(`name`,`email`,`password`,`branch_id`) VALUES ('$_POST[txtAdminName]','$_POST[txtAdminEmail]','$_POST[txtAdminPassword]','$_POST[ddlBranch]')";	
-      echo "$_POST[txtAdminName]";
-			mysqli_query($sql, $conn);
+		$adminName = mysqli_real_escape_string($conn, $_POST['txtAdminName']);
+		$adminEmail = mysqli_real_escape_string($conn, $_POST['txtAdminEmail']);
+		$adminPassword = mysqli_real_escape_string($conn, $_POST['txtAdminPassword']);
+		$branchId = mysqli_real_escape_string($conn, $_POST['ddlBranch']);
+		$hdnSpid = (int)$_POST['hdnSpid'];
+
+		if($hdnSpid == 0){
+			$sql="INSERT INTO `tbl_add_admin`(`name`,`email`,`password`,`branch_id`) VALUES ('$adminName','$adminEmail','$adminPassword','$branchId')";
+			mysqli_query($conn, $sql);
 			mysqli_close($conn);
 		    $url = WEB_URL . 'setting/admin.php?m=add';
 		    header("Location: $url");
 		}
 		else{		
-			$sql_update="UPDATE `tbl_add_admin` set name = '".$_POST['txtAdminName']."',email = '".$_POST['txtAdminEmail']."',password = '".$_POST['txtAdminPassword']."',branch_id = '".$_POST['ddlBranch']."' where aid= '" . (int)$_POST['hdnSpid'] . "'";	
-			mysqli_query($sql_update, $conn);
+			$sql_update="UPDATE `tbl_add_admin` set name = '$adminName',email = '$adminEmail',password = '$adminPassword',branch_id = '$branchId' where aid= '$hdnSpid'";
+			mysqli_query($conn, $sql_update);
 			mysql_close($conn);
 		    $url = WEB_URL . 'setting/admin.php?m=up';
 		    header("Location: $url");

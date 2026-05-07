@@ -73,20 +73,11 @@ if(isset($_POST['username']) && $_POST['username'] != '' && isset($_POST['passwo
 	
 }
 function make_safe($variable) 
-{   $servername = "127.0.0.1";
-	$username = "root";
-	$password = "ub435!";
-	$dbname = "ams_Db";
-	   // Create connection
-	$conn = new mysqli($servername, $username, $password, $dbname);
-	   // Check connection
-	if ($conn->connect_error) {
-	    die("Connection failed: " . $conn->connect_error);
-	}
+{
+   global $conn;
    $variable = strip_tags(( trim($variable)));
    $variable = mysqli_real_escape_string($conn, $variable);
    return $variable; 
-   $conn->close;
 }
 ?>
 <!DOCTYPE html>
